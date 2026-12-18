@@ -10,7 +10,9 @@
 
 ## 設定
 
-秘密は `wrangler secret put` で入れます(リポジトリには入れません)。
+Worker の設定は `cloudflare.config.ts` に書き、[cf CLI](https://developers.cloudflare.com/cf/) でビルドとデプロイをします。`wrangler.config.ts` は cf がビルドを Wrangler に任せるときのビルド設定です。
+
+秘密はリポジトリに入れず、Worker に直接入れます。cf には秘密を 1 つだけ入れるコマンドがまだないため、`npx wrangler secret put <名前> --name github-discord-relay` を使います。`cloudflare.config.ts` では、次の 2 つを `bindings.secret()` で宣言しています。
 
 - `GITHUB_WEBHOOK_SECRET`: 組織の Webhook に設定する秘密
 - `DISCORD_WEBHOOK_URL`: Discord の Webhook の URL(末尾に `/github` は付けない)
@@ -23,7 +25,13 @@
 
 - `pnpm test`: 単体テスト
 - `pnpm typecheck`: 型の検査
-- `pnpm deploy`: Cloudflare Workers にデプロイする(`CLOUDFLARE_ACCOUNT_ID` が要る)
+- `pnpm dev`: ローカルで動かす(秘密は `.dev.vars` から読む)
+- `pnpm run build`: ビルドする
+- `pnpm run deploy`: 手元から Cloudflare Workers にデプロイする(`CLOUDFLARE_ACCOUNT_ID` が要る)。`pnpm deploy` は pnpm 自身のコマンドが動くので、`run` を付けます
+
+## デプロイ
+
+`main` に push すると、Workers Builds が `npx cf build` と `npx cf deploy --prebuilt` を実行してデプロイします。
 
 ## ライセンス
 
