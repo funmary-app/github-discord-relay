@@ -3,18 +3,19 @@
   "private": true,
   "license": "(BSD-3-Clause OR Apache-2.0)",
   "type": "module",
+  "packageManager": "pnpm@11.22.0",
   "scripts": {
     "dev": "cf dev",
     "build": "cf build",
     "deploy": "cf deploy",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "cf workers types && tsc --noEmit",
     "test": "vitest run"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "^5.20261008.1",
+    "@cloudflare/vite-plugin": "^2.2.0",
     "cf": "^1.1.0",
-    "typescript": "^7.0.2",
-    "vitest": "^5.0.3",
-    "wrangler": "^4.175.0"
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
   }
 }

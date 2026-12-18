@@ -10,7 +10,7 @@
 
 ## 設定
 
-Worker の設定は `cloudflare.config.ts` に書き、[cf CLI](https://developers.cloudflare.com/cf/) でビルドとデプロイをします。`wrangler.config.ts` は cf がビルドを Wrangler に任せるときのビルド設定です。
+Worker の設定は `cloudflare.config.ts` に書き、[cf CLI](https://developers.cloudflare.com/cf/) でビルドとデプロイをします。cf はビルドを Cloudflare の Vite プラグインに任せていて、その設定が `vite.config.ts` です。`Env` などの型は `cf workers types` が `.cloudflare/types` に生成します(`pnpm typecheck` が先に実行します)。
 
 秘密はリポジトリに入れず、Worker に直接入れます。cf には秘密を 1 つだけ入れるコマンドがまだないため、`npx wrangler secret put <名前> --name github-discord-relay` を使います。`cloudflare.config.ts` では、次の 2 つを `bindings.secret()` で宣言しています。
 
