@@ -1,3 +1,14 @@
 allowBuilds:
   esbuild: true
   workerd: true
+minimumReleaseAgeExclude:
+  - '@cloudflare/build-output-utils'
+  - '@cloudflare/config'
+  - '@cloudflare/runtime-types'
+  - '@cloudflare/vite-plugin'
+  - '@cloudflare/workerd-*'
+  - '@cloudflare/workers-types'
+  - '@typescript/typescript-*'
+  - miniflare
+  - typescript
+  - workerd
